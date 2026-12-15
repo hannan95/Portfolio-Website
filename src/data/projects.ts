@@ -77,19 +77,4 @@ export const projects: Project[] = [
     tech: ["JavaScript", "HTML", "CSS", "WeatherAPI"],
     featured: false,
   },
-  {
-    slug: "food-app",
-    title: "FoodApp",
-    category: "Web app",
-    year: "2026",
-    description:
-      "A React recipe finder that pulls from a food API. Search for a dish, then read the ingredients, time, servings and step-by-step method.",
-    image: "/images/projects/food-app.png",
-    imageAlt:
-      "FoodApp recipe page with a search field and a recipe card for a roasted pepper, spinach and feta pizza.",
-    liveUrl: "https://hannan95.github.io/Food-App-react/",
-    repoUrl: "https://github.com/hannan95/Food-App-react",
-    tech: ["React", "JavaScript", "REST API", "CSS"],
-    featured: false,
-  },
 ];
