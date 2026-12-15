@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hannan Abdullah — Portfolio
 
-## Getting Started
+Personal portfolio for Hannan Abdullah, a self-taught web developer in Sharjah, UAE. It shows live client and personal projects, explains the services on offer and turns visitors into enquiries through a Resend-backed contact form.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS 4
+- GSAP + ScrollTrigger for the hero intro and scroll reveals
+- Resend + Zod for the contact form (client and server validation)
+- No database, login or admin area
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site runs without any environment variables. The contact form will show a clear message and ask visitors to email directly until `RESEND_API_KEY` is set.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contact form setup (Resend)
 
-## Learn More
+1. Create a free API key at [resend.com/api-keys](https://resend.com/api-keys) and put it in `.env.local` as `RESEND_API_KEY`.
+2. For quick testing, leave `CONTACT_FROM_EMAIL` unset. Resend's test sender (`onboarding@resend.dev`) can deliver only to the email address that owns the Resend account. Set `CONTACT_TO_EMAIL` to that address if it is not `its.hannan.abdullah@gmail.com`.
+3. For real visitors, verify your domain in Resend (Domains → Add Domain), then set `CONTACT_FROM_EMAIL` to a sender on that domain, for example `Hannan Portfolio <hello@hannan.dev>`.
+4. Add the same variables in Vercel → Project → Settings → Environment Variables.
+5. Optionally set `NEXT_PUBLIC_SITE_URL` to your custom domain so social share links use it. Without it, Vercel's deployment URL is used automatically.
 
-To learn more about Next.js, take a look at the following resources:
+The form posts to `src/app/api/contact/route.ts`. The server re-checks every field, escapes all values before building the email HTML, sets `replyTo` to the visitor's email address, and ignores submissions that fill the hidden honeypot field.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Edit content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Projects:** `src/data/projects.ts` holds every project's title, description, tech, screenshot, links, category, year and featured flag. Add a screenshot to `public/images/projects/` and add an entry to the array.
+- **Name, email, phone, GitHub and nav links:** `src/data/site.ts`.
+- **Services and process steps:** `src/components/Services.tsx`.
+- **Page title, description and social preview:** `src/app/layout.tsx` and `public/og.png`.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  app/
+    api/contact/route.ts   Contact form endpoint (Resend)
+    globals.css            Tailwind theme, base styles and animations
+    layout.tsx             Fonts and metadata
+    page.tsx               Page composition
+  components/
+    ui/cursor-driven-particle-typography.tsx   Hero particle canvas
+    Hero.tsx, Projects.tsx, Services.tsx, About.tsx, Contact.tsx, ContactForm.tsx, ...
+  data/
+    projects.ts            All project content
+    site.ts                Shared contact details
+  lib/
+    contact-schema.ts      Zod schema shared by client and server
+public/images/projects/    Project screenshots
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+
+```bash
+npm run build
+npm run lint
+```
+
+## Deploy to Vercel
+
+1. Push the repository to GitHub.
+2. Import it at [vercel.com/new](https://vercel.com/new). Next.js is detected automatically.
+3. Add `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` in the project settings (see above).
+4. Deploy, then send a real test message through the live form.
+
+## Notes
+
+- The hero typography is adapted from [Componentry's Cursor Driven Particle Typography](https://componentry.dev/docs/components/cursor-driven-particle-typography). It is scaled to fit its container, paused off-screen, and shows a static frame for visitors who ask for reduced motion.
+- Project screenshots were captured from the live project URLs. Replace them any time in `public/images/projects/`.
+- Deployed project links belong to Hannan's own projects; the BarberShop project is not listed because its live URL sits behind a login.
