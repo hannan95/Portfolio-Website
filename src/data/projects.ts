@@ -77,4 +77,19 @@ export const projects: Project[] = [
     tech: ["JavaScript", "HTML", "CSS", "WeatherAPI"],
     featured: false,
   },
+  {
+    slug: "hiking-website",
+    title: "Hiking Website",
+    category: "Landing page · Early work",
+    year: "2024",
+    description:
+      "A hiking guide landing page with scroll-driven animations. I built it in 2024 while learning web development from scratch, with no help from AI.",
+    image: "/images/projects/hiking-website.png",
+    imageAlt:
+      "Hiking website hero with the MNTN logo and a hiker on a green mountain ridge under grey clouds.",
+    liveUrl: "https://hikingwebsitefrontend.vercel.app",
+    repoUrl: "https://github.com/hannan95/Hiking_Website_frontend",
+    tech: ["HTML", "CSS", "JavaScript", "GSAP"],
+    featured: false,
+  },
 ];
