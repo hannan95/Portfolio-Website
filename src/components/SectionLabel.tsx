@@ -15,15 +15,14 @@ export function SectionLabel({
 
   return (
     <p
-      className={`flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.22em] ${
-        onDark ? "text-paper/65" : "text-muted"
+      className={`flex items-baseline gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.24em] ${
+        onDark ? "text-paper/60" : "text-muted"
       }`}
     >
       <span className="text-signal">{index}</span>
-      <span
-        aria-hidden="true"
-        className={`h-px w-8 ${onDark ? "bg-paper/25" : "bg-ink/20"}`}
-      />
+      <span aria-hidden="true" className={onDark ? "text-paper/30" : "text-ink/30"}>
+        /
+      </span>
       <span>{children}</span>
     </p>
   );

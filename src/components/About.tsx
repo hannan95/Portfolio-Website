@@ -11,19 +11,22 @@ const facts = [
 
 export function About() {
   return (
-    <section id="about" className="on-light section-pad bg-paper text-ink">
-      <div className="container-x">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <section
+      id="about"
+      className="on-light band-paper grain section-pad relative isolate text-ink"
+    >
+      <div className="container-x relative">
+        <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
           <div data-reveal className="lg:col-span-6">
-            <SectionLabel index="03">About me</SectionLabel>
-            <h2 className="mt-5 text-[clamp(2.4rem,4.8vw,4.6rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink">
+            <SectionLabel index="02">About me</SectionLabel>
+            <h2 className="mt-6 text-[clamp(2.5rem,5vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink">
               Self-taught.{" "}
               <span className="whitespace-nowrap font-serif font-normal italic tracking-[-0.02em] text-ember">
                 Client-focused.
               </span>
             </h2>
 
-            <div className="mt-7 max-w-xl space-y-5 text-base leading-relaxed text-muted sm:text-lg">
+            <div className="mt-8 max-w-xl space-y-6 text-lg leading-relaxed text-muted">
               <p>
                 I&apos;m Hannan, a web developer based in Sharjah, UAE. I
                 finished my A-Levels in Computer Science, Mathematics and
@@ -43,53 +46,47 @@ export function About() {
 
             <a
               href="#contact"
-              className="link-underline mt-8 inline-flex items-center gap-2 text-base font-bold text-ink transition-colors duration-300 hover:text-ember"
+              className="link-underline mt-9 inline-flex items-center gap-2 text-lg font-bold text-ink transition-colors duration-300 hover:text-ember"
             >
               Have a project in mind? Let&apos;s talk
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-5 w-5" />
             </a>
           </div>
 
           <div
             data-reveal
-            data-reveal-delay="0.1"
+            data-reveal-delay="0.12"
             className="lg:col-span-5 lg:col-start-8"
           >
-            <aside className="on-dark relative overflow-hidden rounded-[28px] bg-ink p-7 text-paper shadow-[0_30px_80px_-40px_rgba(16,18,16,0.55)] sm:p-9">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,90,54,0.35),rgba(255,90,54,0)_68%)]"
-              />
-
+            <aside className="on-dark relative overflow-hidden rounded-[2rem] bg-[linear-gradient(155deg,#0d1a31_0%,#15294b_52%,#3b3a55_82%,#5c4451_100%)] p-8 text-paper shadow-[0_36px_90px_-44px_rgba(12,22,38,0.7)] sm:p-10">
               <div className="relative">
                 <div className="flex items-start justify-between gap-4">
                   <div
                     aria-hidden="true"
-                    className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.04] font-serif text-3xl italic text-paper"
+                    className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.08] font-serif text-3xl italic text-paper"
                   >
                     HA
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/75">
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+                  <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/70">
                     Open to projects
                   </span>
                 </div>
 
-                <p className="mt-10 font-serif text-3xl italic leading-[1.08] text-paper sm:text-[2.35rem]">
+                <p className="mt-12 font-serif text-3xl italic leading-[1.1] text-paper sm:text-[2.4rem]">
                   &ldquo;I care about how it feels to use, not just how it
                   looks.&rdquo;
                 </p>
 
-                <dl className="mt-9 divide-y divide-white/10 border-y border-white/10">
+                <dl className="mt-12 grid gap-6">
                   {facts.map((fact) => (
                     <div
                       key={fact.label}
-                      className="grid grid-cols-[6.5rem_1fr] gap-4 py-4"
+                      className="grid grid-cols-[6.5rem_1fr] gap-4"
                     >
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
                         {fact.label}
                       </dt>
-                      <dd className="text-sm leading-relaxed text-paper/90">
+                      <dd className="text-[15px] leading-relaxed text-paper/90">
                         {fact.value}
                       </dd>
                     </div>
@@ -100,7 +97,7 @@ export function About() {
                   href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-paper transition-colors duration-300 hover:text-signal"
+                  className="link-underline mt-12 inline-flex items-center gap-2 text-[15px] font-semibold text-paper transition-colors duration-300 hover:text-signal"
                 >
                   <Github className="h-4 w-4" />
                   {site.githubLabel}

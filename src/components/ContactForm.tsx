@@ -52,8 +52,8 @@ function validate(values: FormValues): ContactFieldErrors {
 
 function fieldClass(hasError: boolean) {
   return [
-    "w-full rounded-xl border bg-white/70 px-4 text-base text-ink placeholder:text-ink/40 transition-[border-color,background-color,box-shadow] duration-200 hover:border-ink/30 focus:bg-white sm:text-[15px]",
-    hasError ? "border-[#B42318]" : "border-ink/15",
+    "w-full rounded-2xl border bg-ink/[0.05] px-4 text-base text-ink placeholder:text-ink/40 transition-[border-color,background-color,box-shadow] duration-200 hover:bg-ink/[0.07] focus:bg-white sm:text-[15px]",
+    hasError ? "border-[#B42318]" : "border-transparent",
   ].join(" ");
 }
 
@@ -185,12 +185,12 @@ export function ContactForm() {
   const messageError = errors.message;
 
   return (
-    <div className="rounded-[28px] bg-paper p-6 text-ink shadow-[0_30px_80px_-40px_rgba(0,0,0,0.7)] sm:p-8 md:p-10">
+    <div className="rounded-[2rem] bg-paper p-6 text-ink shadow-[0_40px_90px_-42px_rgba(0,0,0,0.75)] sm:p-9 md:p-11">
       {status === "success" ? (
         <div
           role="status"
           aria-live="polite"
-          className="flex min-h-[440px] flex-col items-start justify-center"
+          className="flex min-h-[460px] flex-col items-start justify-center"
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-signal">
             <Check className="h-6 w-6" />
@@ -211,18 +211,18 @@ export function ContactForm() {
           <button
             type="button"
             onClick={resetForm}
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-bold text-ink transition-[background-color,border-color,color] duration-300 hover:border-ink hover:bg-ink hover:text-paper"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink/[0.07] px-6 py-3.5 text-sm font-bold text-ink transition-[background-color,color] duration-300 hover:bg-ink hover:text-paper"
           >
             Send another message
           </button>
         </div>
       ) : (
         <>
-          <div className="mb-7">
-            <h3 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[1.7rem]">
+          <div className="mb-8">
+            <h3 className="text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-[1.8rem]">
               Start the conversation
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
               Tell me a little about your project. I&apos;ll reply with honest
               next steps.
             </p>
@@ -251,11 +251,11 @@ export function ContactForm() {
               />
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-2 block text-sm font-bold text-ink"
+                  className="mb-2.5 block text-sm font-bold text-ink"
                 >
                   Name{" "}
                   <span aria-hidden="true" className="text-ember">
@@ -275,7 +275,7 @@ export function ContactForm() {
                   onBlur={handleBlur}
                   aria-invalid={nameError ? true : undefined}
                   aria-describedby={nameError ? "name-error" : undefined}
-                  className={`${fieldClass(Boolean(nameError))} py-3.5`}
+                  className={`${fieldClass(Boolean(nameError))} py-4`}
                 />
                 <FieldError id="name-error" message={nameError} />
               </div>
@@ -283,7 +283,7 @@ export function ContactForm() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-2 block text-sm font-bold text-ink"
+                  className="mb-2.5 block text-sm font-bold text-ink"
                 >
                   Email{" "}
                   <span aria-hidden="true" className="text-ember">
@@ -304,16 +304,16 @@ export function ContactForm() {
                   onBlur={handleBlur}
                   aria-invalid={emailError ? true : undefined}
                   aria-describedby={emailError ? "email-error" : undefined}
-                  className={`${fieldClass(Boolean(emailError))} py-3.5`}
+                  className={`${fieldClass(Boolean(emailError))} py-4`}
                 />
                 <FieldError id="email-error" message={emailError} />
               </div>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-6">
               <label
                 htmlFor="project-type"
-                className="mb-2 block text-sm font-bold text-ink"
+                className="mb-2.5 block text-sm font-bold text-ink"
               >
                 What do you need?{" "}
                 <span aria-hidden="true" className="text-ember">
@@ -333,7 +333,7 @@ export function ContactForm() {
                   aria-describedby={
                     projectTypeError ? "project-type-error" : undefined
                   }
-                  className={`${fieldClass(Boolean(projectTypeError))} cursor-pointer appearance-none py-3.5 pr-11 ${
+                  className={`${fieldClass(Boolean(projectTypeError))} cursor-pointer appearance-none py-4 pr-11 ${
                     values.projectType ? "" : "text-ink/45"
                   }`}
                 >
@@ -364,8 +364,8 @@ export function ContactForm() {
               <FieldError id="project-type-error" message={projectTypeError} />
             </div>
 
-            <div className="mt-5">
-              <div className="mb-2 flex items-baseline justify-between gap-4">
+            <div className="mt-6">
+              <div className="mb-2.5 flex items-baseline justify-between gap-4">
                 <label htmlFor="message" className="block text-sm font-bold text-ink">
                   Project details{" "}
                   <span aria-hidden="true" className="text-ember">
@@ -394,7 +394,7 @@ export function ContactForm() {
                 aria-describedby={
                   messageError ? "message-error message-hint" : "message-hint"
                 }
-                className={`${fieldClass(Boolean(messageError))} min-h-[148px] resize-y py-3.5`}
+                className={`${fieldClass(Boolean(messageError))} min-h-[160px] resize-y py-4`}
               />
               <p id="message-hint" className="mt-2 text-xs leading-relaxed text-muted">
                 A few lines about your idea, timeline and budget help me reply
@@ -406,7 +406,7 @@ export function ContactForm() {
             {status === "error" && errorMessage ? (
               <div
                 role="alert"
-                className="mt-6 rounded-2xl border border-[#B42318]/25 bg-[#FFF4F1] px-4 py-3.5 text-sm leading-relaxed text-[#8F1D14]"
+                className="mt-6 rounded-2xl bg-[#FFF4F1] px-5 py-4 text-sm leading-relaxed text-[#8F1D14]"
               >
                 {errorMessage} You can also email me directly at{" "}
                 <a
@@ -422,7 +422,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="group mt-7 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-signal px-7 text-base font-bold text-ink transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#ff6d4c] active:translate-y-0 disabled:cursor-not-allowed disabled:transform-none disabled:opacity-70"
+              className="group mt-8 inline-flex h-16 w-full items-center justify-center gap-2.5 rounded-full bg-signal px-8 text-lg font-bold text-ink shadow-[0_18px_40px_-20px_rgba(255,90,54,0.9)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#ff6d4c] active:translate-y-0 disabled:cursor-not-allowed disabled:transform-none disabled:opacity-70"
             >
               {status === "submitting" ? (
                 <>
@@ -435,7 +435,7 @@ export function ContactForm() {
               ) : (
                 <>
                   Send message
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </>
               )}
             </button>

@@ -46,10 +46,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`navbar-enter fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || open
-          ? "border-white/10 bg-ink/90 backdrop-blur-xl"
-          : "border-transparent bg-transparent"
+      className={`navbar-enter fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-300 ${
+        scrolled || open ? "bg-ink/85 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-6 md:h-20">
@@ -65,12 +63,12 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
           {site.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="link-underline font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-paper/70 transition-colors duration-300 hover:text-paper"
+              className="link-underline font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-paper/70 transition-colors duration-300 hover:text-paper"
             >
               {item.label}
             </a>
@@ -80,7 +78,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="hidden items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-bold text-ink transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-signal md:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-paper px-6 py-3 text-[15px] font-bold text-ink transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-signal md:inline-flex"
           >
             Start a project
             <ArrowUpRight className="h-4 w-4" />
@@ -93,7 +91,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-paper transition-colors duration-300 hover:border-white/40 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.08] text-paper transition-colors duration-300 hover:bg-white/[0.16] md:hidden"
           >
             {open ? <Close className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -115,10 +113,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-white/10 py-4 text-2xl font-semibold tracking-[-0.03em] text-paper transition-colors duration-300 hover:text-signal"
+                className="flex items-center justify-between py-5 text-2xl font-semibold tracking-[-0.03em] text-paper transition-colors duration-300 hover:text-signal"
               >
                 {item.label}
-                <span className="font-mono text-[11px] font-normal tracking-[0.16em] text-paper/55">
+                <span className="font-mono text-[11px] font-normal tracking-[0.16em] text-paper/50">
                   0{index + 1}
                 </span>
               </a>
@@ -127,13 +125,13 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-signal px-6 py-4 text-base font-bold text-ink transition-colors duration-300 hover:bg-paper"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-signal px-6 py-4 text-base font-bold text-ink transition-colors duration-300 hover:bg-paper"
             >
               Start a project
               <ArrowUpRight className="h-4 w-4" />
             </a>
 
-            <div className="mt-6 space-y-1 font-mono text-xs text-paper/65">
+            <div className="mt-8 space-y-1 font-mono text-xs text-paper/65">
               <p>{site.email}</p>
               <p>{site.phoneDisplay}</p>
             </div>

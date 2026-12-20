@@ -21,8 +21,8 @@ export function Hero() {
       if (prefersReducedMotion) return;
 
       const timeline = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        delay: 0.1,
+        defaults: { ease: "power4.out" },
+        delay: 0.15,
       });
 
       timeline
@@ -32,53 +32,52 @@ export function Hero() {
           duration: 0.7,
         })
         .from(
-          "[data-hero-particles]",
+          "[data-hero-word]",
           {
             autoAlpha: 0,
             duration: 1.1,
           },
-          "-=0.35",
+          "-=0.4",
         )
+        // Hold on the particle name before the headline arrives.
+        .to({}, { duration: 0.5 })
         .from(
           "[data-hero-line]",
           {
             yPercent: 115,
-            duration: 1,
-            stagger: 0.1,
+            duration: 1.15,
+            stagger: 0.16,
           },
-          "-=0.75",
+          "-=0.1",
         )
+        .to({}, { duration: 0.2 })
         .from(
           "[data-hero-aside]",
           {
             y: 24,
             autoAlpha: 0,
-            duration: 0.8,
+            duration: 0.9,
           },
-          "-=0.65",
+          "-=0.75",
+        )
+        .from(
+          "[data-hero-cta]",
+          {
+            y: 16,
+            autoAlpha: 0,
+            duration: 0.7,
+            stagger: 0.09,
+          },
+          "-=0.55",
         )
         .from(
           "[data-hero-foot]",
           {
-            y: 12,
             autoAlpha: 0,
-            duration: 0.6,
+            duration: 0.7,
           },
           "-=0.45",
         );
-
-      // Gentle parallax glow as the hero scrolls away.
-      gsap.to("[data-hero-glow]", {
-        yPercent: 24,
-        xPercent: -5,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
     },
     { scope: sectionRef },
   );
@@ -87,38 +86,22 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="top"
-      className="relative isolate overflow-hidden bg-ink text-paper"
+      className="hero-sky grain relative isolate overflow-hidden text-paper"
     >
-      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div
-        data-hero-glow
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-52 top-4 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,90,54,0.3),rgba(255,90,54,0)_68%)]"
-      />
-      <div
-        data-hero-glow
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-64 -left-40 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle_at_center,rgba(243,240,232,0.1),rgba(243,240,232,0)_68%)]"
-      />
-
-      <div className="container-x relative flex min-h-svh flex-col pb-7 pt-28 md:pb-9 md:pt-32">
+      <div className="container-x relative flex min-h-svh flex-col pb-9 pt-28 md:pb-12 md:pt-32">
         <div
           data-hero-meta
           className="flex flex-wrap items-center justify-between gap-3"
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-paper/65 sm:text-[11px]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-paper/65 sm:text-[11px]">
             Web developer · Sharjah, UAE
           </p>
-          <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80 sm:text-[11px]">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
-            </span>
+          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-paper/80 sm:text-[11px]">
             Available for projects
           </p>
         </div>
 
-        <div data-hero-particles className="relative mt-4 md:mt-5">
+        <div data-hero-word className="relative mt-4 md:mt-5">
           <h1 className="sr-only">
             Hannan Abdullah — web developer in Sharjah, UAE. I build websites
             that win clients.
@@ -136,9 +119,9 @@ export function Hero() {
           />
         </div>
 
-        <div className="mt-2 grid flex-1 items-end gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-4 grid flex-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h2 className="text-[clamp(2.6rem,6.2vw,5.6rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-paper">
+            <h2 className="text-[clamp(2.75rem,6.6vw,6.2rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-paper">
               <span className="-mb-[0.06em] block overflow-hidden pb-[0.08em]">
                 <span data-hero-line className="block">
                   Websites that
@@ -155,31 +138,33 @@ export function Hero() {
             </h2>
           </div>
 
-          <div data-hero-aside className="lg:col-span-5 lg:pb-1 lg:pl-4 xl:pl-10">
-            <p className="max-w-md text-base leading-relaxed text-paper/70 sm:text-lg">
+          <div data-hero-aside className="lg:col-span-5 lg:pb-2 lg:pl-6 xl:pl-12">
+            <p className="max-w-md text-lg leading-relaxed text-paper/75 sm:text-xl">
               I&apos;m Hannan, a self-taught web developer. I turn your idea
               into a fast, polished website that makes your business impossible
               to ignore.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
               <a
+                data-hero-cta
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-signal px-7 py-4 text-base font-bold text-ink transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-paper active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-signal px-10 py-5 text-lg font-bold text-ink shadow-[0_18px_40px_-18px_rgba(255,90,54,0.8)] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-paper active:translate-y-0"
               >
                 Start a project
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-5 w-5" />
               </a>
               <a
+                data-hero-cta
                 href="#work"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-paper/20 px-7 py-4 text-base font-semibold text-paper transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-paper/50 hover:bg-paper/5 active:translate-y-0"
+                className="link-underline inline-flex items-center gap-2 text-lg font-semibold text-paper/85 transition-colors duration-300 hover:text-paper"
               >
                 See my work
                 <ArrowDown className="h-4 w-4" />
               </a>
             </div>
 
-            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55">
+            <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
               Next.js · TypeScript · Tailwind CSS · GSAP
             </p>
           </div>
@@ -187,12 +172,9 @@ export function Hero() {
 
         <div
           data-hero-foot
-          className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55 sm:mt-14"
+          className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/55 sm:mt-20"
         >
-          <span className="inline-flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-signal" />
-            Scroll to explore
-          </span>
+          <span>Scroll to explore</span>
           <span>English / Urdu</span>
           <span className="hidden md:inline">
             Based in Sharjah · Working worldwide

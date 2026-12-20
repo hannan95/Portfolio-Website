@@ -23,17 +23,17 @@ export function ScrollEffects() {
 
         gsap.fromTo(
           item,
-          { y: 34, autoAlpha: 0 },
+          { y: 40, autoAlpha: 0 },
           {
             y: 0,
             autoAlpha: 1,
-            duration: 0.9,
+            duration: 1.05,
             delay: Number.isFinite(delay) ? delay : 0,
-            ease: "power3.out",
+            ease: "power4.out",
             clearProps: "transform,opacity,visibility",
             scrollTrigger: {
               trigger: item,
-              start: "top 88%",
+              start: "top 86%",
               once: true,
             },
           },
