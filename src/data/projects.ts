@@ -78,6 +78,21 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "barbershop",
+    title: "Cherry & Lavender",
+    category: "Barbershop · Frontend",
+    year: "2026",
+    description:
+      "A neighbourhood barbershop site: services and prices, barber profiles, a gallery, opening hours that show if the shop is open now, and a booking section.",
+    image: "/images/projects/barbershop.png",
+    imageAlt:
+      "Cherry & Lavender barbershop homepage with the headline “Sharp cuts, soft edges.” beside a photo of a barber chair in a lavender-toned shop.",
+    liveUrl: "https://barber-shop-hannan95.vercel.app",
+    repoUrl: "https://github.com/hannan95/BarberShop",
+    tech: ["HTML", "CSS", "JavaScript", "Vite"],
+    featured: false,
+  },
+  {
     slug: "hiking-website",
     title: "Hiking Website",
     category: "Landing page · Early work",
